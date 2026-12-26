@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:aptis_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  security:
+    jwt-secret: test-secret-key-at-least-32-characters-long-for-hs256
+    jwt-expiration-ms: 3600000
+    cors-allowed-origins: http://localhost:4200
+  seed:
+    demo-enabled: true
+    admin-password: TestAdminPassword123!
+    learner-password: TestLearnerPassword123!
+  storage:
+    mode: local
+    local-dir: ./target/test-media
+    max-audio-size-bytes: 10485760
+  ai:
+    provider: mock
+    model: mock-rubric-v1
+    daily-writing-quota: 5
+    daily-speaking-quota: 5
+    global-enabled: true
+  stt:
+    provider: mock
+    model: mock-stt-v1

@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aptis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aptis_study}
+      POSTGRES_USER: ${POSTGRES_USER:-aptis_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aptis_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aptis_user} -d ${POSTGRES_DB:-aptis_study}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: pgsty/minio:latest
+    container_name: aptis-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-aptis_minio_user}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-aptis_minio_password}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infra/backend.Dockerfile
+    container_name: aptis-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-aptis_study}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-aptis_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-aptis_dev_password}
+      APP_SECURITY_JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-at-least-32-characters-long}
+      APP_SECURITY_CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200,https://*.trycloudflare.com}
+      APP_SEED_DEMO_ENABLED: ${APP_SEED_DEMO_ENABLED:-true}
+      APP_SEED_ADMIN_PASSWORD: ${APP_SEED_ADMIN_PASSWORD:-Admin@123456}
+      APP_SEED_LEARNER_PASSWORD: ${APP_SEED_LEARNER_PASSWORD:-Learner@123456}
+      APP_STORAGE_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      APP_STORAGE_ACCESS_KEY: ${S3_ACCESS_KEY:-aptis_minio_user}
+      APP_STORAGE_SECRET_KEY: ${S3_SECRET_KEY:-aptis_minio_password}
+      APP_STORAGE_BUCKET: ${S3_BUCKET:-aptis-private-media}
+      APP_AI_PROVIDER: ${AI_PROVIDER:-mock}
+      APP_AI_API_KEY: ${AI_API_KEY:-}
+      APP_AI_MODEL: ${AI_MODEL:-gemini-2.5-flash}
+      APP_AI_GLOBAL_ENABLED: ${AI_GLOBAL_ENABLED:-true}
+      APP_AI_DAILY_WRITING_QUOTA: ${AI_DAILY_WRITING_QUOTA_PER_USER:-5}
+      APP_AI_DAILY_SPEAKING_QUOTA: ${AI_DAILY_SPEAKING_QUOTA_PER_USER:-5}
+      APP_STT_PROVIDER: ${STT_PROVIDER:-mock}
+      APP_STT_API_KEY: ${STT_API_KEY:-}
+    volumes:
+      - backend_media:/app/data/media
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/frontend.Dockerfile
+    container_name: aptis-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+
+volumes:
+  postgres_data:
+  minio_data:
+  backend_media:
