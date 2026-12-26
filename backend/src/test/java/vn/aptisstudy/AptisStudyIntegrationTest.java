@@ -47,7 +47,7 @@ class AptisStudyIntegrationTest {
                 .andExpect(status().isUnauthorized());
 
         String lanAnhToken = loginAndGetToken("lananh@aptisstudy.local", "TestLearnerPassword123!");
-        String minhToken = loginAndGetToken("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String minhToken = loginAndGetToken("tam@aptisstudy.local", "TestLearnerPassword123!");
         String adminToken = loginAndGetToken("admin@aptisstudy.local", "TestAdminPassword123!");
 
         // Learner cannot access admin endpoints
@@ -119,7 +119,7 @@ class AptisStudyIntegrationTest {
     @Test
     void vocabularySrsSchedulesAreIndependentPerUser() throws Exception {
         String lanAnhToken = loginAndGetToken("lananh@aptisstudy.local", "TestLearnerPassword123!");
-        String minhToken = loginAndGetToken("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String minhToken = loginAndGetToken("tam@aptisstudy.local", "TestLearnerPassword123!");
 
         // Both add 'bank' (id=2, has 2 senses)
         MvcResult addLanAnh = mockMvc.perform(post("/api/v1/me/vocabulary/2")

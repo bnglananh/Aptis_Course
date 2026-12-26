@@ -86,7 +86,7 @@ class VocabularyAndLearningBusinessTest {
     @Test
     void adminLessonCmsDraftHiddenUntilPublishedAndLearnerCanTrackProgress() throws Exception {
         String adminToken = login("admin@aptisstudy.local", "TestAdminPassword123!");
-        String learnerToken = login("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String learnerToken = login("tam@aptisstudy.local", "TestLearnerPassword123!");
 
         // Create DRAFT lesson via Admin CMS
         MvcResult created = mockMvc.perform(post("/api/v1/admin/lessons")

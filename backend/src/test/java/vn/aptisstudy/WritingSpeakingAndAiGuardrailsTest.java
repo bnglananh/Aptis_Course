@@ -53,7 +53,7 @@ class WritingSpeakingAndAiGuardrailsTest {
     void writingDraftNoOverwritePrivacyAndDailyQuotaEnforcement() throws Exception {
         String adminToken = login("admin@aptisstudy.local", "TestAdminPassword123!");
         String userToken = createFreshLearnerAndLogin(adminToken);
-        String otherToken = login("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String otherToken = login("tam@aptisstudy.local", "TestLearnerPassword123!");
 
         // Save draft -> update draft -> submit
         MvcResult draft = mockMvc.perform(post("/api/v1/writing/submissions")
@@ -133,7 +133,7 @@ class WritingSpeakingAndAiGuardrailsTest {
     void speakingAudioValidationPrivateStreamTranscriptEditAndGlobalAiKillSwitch() throws Exception {
         String adminToken = login("admin@aptisstudy.local", "TestAdminPassword123!");
         String userToken = createFreshLearnerAndLogin(adminToken);
-        String otherToken = login("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String otherToken = login("tam@aptisstudy.local", "TestLearnerPassword123!");
 
         mockMvc.perform(put("/api/v1/me/ai-consent")
                         .header("Authorization", "Bearer " + userToken)

@@ -107,7 +107,7 @@ class ExamAndSnapshotBusinessTest {
 
     @Test
     void readingOrderingAndMatchingQuestionsGradeAccurately() throws Exception {
-        String token = login("minh@aptisstudy.local", "TestLearnerPassword123!");
+        String token = login("tam@aptisstudy.local", "TestLearnerPassword123!");
 
         // Exam 206 = Reading Part 2 Ordering (Q253..Q256)
         MvcResult startOrd = mockMvc.perform(post("/api/v1/exams/206/attempts")

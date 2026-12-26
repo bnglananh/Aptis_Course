@@ -51,7 +51,7 @@ public class DemoDataInitializer implements ApplicationRunner {
 
         createUserIfMissing("admin@aptisstudy.local", "Quản trị viên (Admin)", adminPass, "B2", Set.of(adminRole, learnerRole));
         createUserIfMissing("lananh@aptisstudy.local", "Lan Anh", learnerPass, "B1", Set.of(learnerRole));
-        createUserIfMissing("minh@aptisstudy.local", "Tâm", learnerPass, "B1", Set.of(learnerRole));
+        createUserIfMissing("tam@aptisstudy.local", "Tâm", learnerPass, "B1", Set.of(learnerRole));
         createUserIfMissing("hung@aptisstudy.local", "Hùng Trần", learnerPass, "B2", Set.of(learnerRole));
         createUserIfMissing("thao@aptisstudy.local", "Thảo Lê", learnerPass, "B1", Set.of(learnerRole));
         createUserIfMissing("nam@aptisstudy.local", "Nam Phạm", learnerPass, "B2", Set.of(learnerRole));

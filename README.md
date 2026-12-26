@@ -49,7 +49,7 @@ Mật khẩu lấy từ `.env` (`APP_SEED_ADMIN_PASSWORD` / `APP_SEED_LEARNER_PA
 |---|---|---|
 | Admin (`ADMIN`, `LEARNER`) | `admin@aptisstudy.local` | `Admin@123456` |
 | Learner 1 (Lan Anh) | `lananh@aptisstudy.local` | `Learner@123456` |
-| Learner 2 (Tâm) | `minh@aptisstudy.local` | `Learner@123456` |
+| Learner 2 (Tâm) | `tam@aptisstudy.local` | `Learner@123456` |
 | Learner 3 (Hùng Trần) | `hung@aptisstudy.local` | `Learner@123456` |
 | Learner 4 (Thảo Lê) | `thao@aptisstudy.local` | `Learner@123456` |
 | Learner 5 (Nam Phạm) | `nam@aptisstudy.local` | `Learner@123456` |

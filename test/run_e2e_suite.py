@@ -90,7 +90,7 @@ class AptisE2EBusinessTest(unittest.TestCase):
         assert st == 200, f"Lan Anh login failed: {st} {r}"
         cls.lananh_token = r["accessToken"]
 
-        st, r = api_call("POST", "/auth/login", body={"email": "minh@aptisstudy.local", "password": "Learner@123456"})
+        st, r = api_call("POST", "/auth/login", body={"email": "tam@aptisstudy.local", "password": "Learner@123456"})
         assert st == 200, f"Minh login failed: {st} {r}"
         cls.minh_token = r["accessToken"]
 
